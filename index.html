@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THALASSA ATOL — Overwater & Lagoon Gastronomy | Maldives</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b0e;
+      --surface: rgba(16, 24, 30, 0.78);
+      --surface-2: rgba(255, 255, 255, 0.05);
+      --text: #f5f2eb;
+      --muted: #a6b0b8;
+      --accent: #e5b869;
+      --accent-2: #5ce1e6;
+      --border: rgba(255, 255, 255, 0.12);
+      --scroll-p: 0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    .serif { font-family: 'Cormorant Garamond', serif; }
+
+    /* Top Scroll Transition Progress Bar */
+    .scroll-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      z-index: 100;
+      background: rgba(255,255,255,0.06);
+    }
+    .scroll-fill {
+      height: 100%;
+      width: calc(var(--scroll-p) * 100%);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.08s linear;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 28px;
+      background: rgba(7, 11, 14, 0.65);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      letter-spacing: 0.24em;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 22px; font-size: 13px; color: var(--muted); }
+    .nav-links a { color: inherit; text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .wa-pill {
+      background: var(--accent);
+      color: #070b0e;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    /* 1. LIVE 3D HERO */
+    .hero-3d {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 100px 24px 120px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, rgba(92,225,230,0.12), transparent 55%),
+                  radial-gradient(circle at 20% 80%, rgba(229,184,105,0.14), transparent 50%),
+                  #070b0e;
+    }
+    #heroCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      touch-action: none;
+    }
+    .hero-overlay {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 780px;
+      pointer-events: none;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    h1.hero-title {
+      font-size: clamp(3.1rem, 8vw, 6.4rem);
+      line-height: 0.98;
+      font-weight: 400;
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: clamp(0.98rem, 1.8vw, 1.15rem);
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
+    .hero-cta-row {
+      display: inline-flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      pointer-events: auto;
+    }
+    .btn-gold {
+      background: var(--accent);
+      color: #070b0e;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+    }
+
+    /* 2. TRANSITION AS SCROLL STAGE */
+    .scroll-stage-wrap {
+      position: relative;
+      height: 240vh;
+      background: #070b0e;
+    }
+    .scroll-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      padding: 84px 6vw 96px;
+      overflow: hidden;
+    }
+    .scene-visual {
+      position: relative;
+      height: min(68vh, 560px);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .scene-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 0;
+      transform: scale(1.08);
+    }
+    .scene-layer.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .scene-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,11,14,0.15) 0%, rgba(7,11,14,0.82) 100%);
+    }
+    .scene-meta {
+      position: relative;
+      z-index: 2;
+    }
+    .chapter-num {
+      font-size: 12px;
+      letter-spacing: 0.25em;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .chapter-title {
+      font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+    .chapter-desc { color: var(--muted); margin-bottom: 24px; font-size: 15px; }
+    .chapter-stats {
+      display: flex;
+      gap: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-val { font-size: 26px; font-weight: 600; color: var(--accent); }
+    .stat-lbl { font-size: 12px; color: var(--muted); }
+
+    /* Bottom Dock Switcher */
+    .bottom-dock {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(12, 18, 23, 0.86);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      max-width: 94vw;
+      overflow-x: auto;
+    }
+    .dock-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .dock-btn.active {
+      background: var(--accent);
+      color: #070b0e;
+      font-weight: 600;
+    }
+
+    /* 3. SPATIAL BROWSING + IN THIS EXPERIENCE BAG */
+    .spatial-section {
+      padding: 96px 6vw;
+      border-top: 1px solid var(--border);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .spatial-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .spatial-rail {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding-bottom: 14px;
+      scroll-snap-type: x mandatory;
+    }
+    .course-card {
+      min-width: 270px;
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .course-img {
+      height: 190px;
+      background-size: cover;
+      background-position: center;
+    }
+    .course-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .course-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .course-price { color: var(--accent); font-weight: 600; font-size: 15px; }
+    .add-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 500;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .add-btn:hover, .add-btn.selected {
+      background: var(--accent);
+      color: #070b0e;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .experience-bag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      position: sticky;
+      top: 88px;
+    }
+    .bag-items {
+      margin: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .bag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+    }
+    .bag-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 600;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    /* 4. TOUCHABLE SURFACE LENS */
+    .touch-section {
+      padding: 96px 6vw 130px;
+      border-top: 1px solid var(--border);
+    }
+    .touch-stage {
+      position: relative;
+      height: min(66vh, 540px);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: crosshair;
+      touch-action: none;
+      user-select: none;
+    }
+    .surface-base, .surface-lens {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+    }
+    .surface-lens {
+      clip-path: circle(120px at var(--lx, 50%) var(--ly, 50%));
+      filter: contrast(1.15) saturate(1.25) brightness(1.06);
+      border: 2px solid var(--accent);
+      box-shadow: inset 0 0 40px rgba(229,184,105,0.35);
+    }
+    .lens-ring {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(229, 184, 105, 0.85);
+      box-shadow: 0 0 0 9999px rgba(7, 11, 14, 0.22);
+      transform: translate(calc(var(--lx, 50%) - 120px), calc(var(--ly, 50%) - 120px));
+      pointer-events: none;
+      z-index: 3;
+    }
+    .lens-tag {
+      position: absolute;
+      bottom: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(7,11,14,0.88);
+      color: var(--accent);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+    }
+    .floating-rate-card {
+      position: absolute;
+      right: 22px;
+      bottom: 22px;
+      z-index: 5;
+      background: rgba(7, 11, 14, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      max-width: 270px;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .scroll-sticky { grid-template-columns: 1fr; padding-top: 76px; }
+      .scene-visual { height: 34vh; }
+      .spatial-grid { grid-template-columns: 1fr; }
+      .experience-bag { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-track"><div class="scroll-fill"></div></div>
+
+  <header>
+    <div class="brand">THALASSA ATOL</div>
+    <nav class="nav-links">
+      <a href="#hero">3D Stage</a>
+      <a href="#scroll-chapter">Chapters</a>
+      <a href="#spatial-menu">Tasting & Pairings</a>
+      <a href="#touch-surface">Pavilion Lens</a>
+    </nav>
+    <a class="wa-pill" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20reserve%20a%20table%20at%20THALASSA%20ATOL." target="_blank">Book on WhatsApp</a>
+  </header>
+
+  <!-- 1. LIVE 3D HERO -->
+  <section id="hero" class="hero-3d">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-overlay">
+      <div class="eyebrow">South Ari Atoll • Private Reef Gastronomy</div>
+      <h1 class="hero-title serif">Where Tide Meets Fire.</h1>
+      <p class="hero-sub">Intimate Maldivian ocean-to-table tasting menus, sommelier cellars, and private sandbank tables reserved directly via WhatsApp.</p>
+      <div class="hero-cta-row">
+        <a class="btn-gold" href="#spatial-menu">Explore Tasting Experiences</a>
+        <a class="btn-ghost" href="#touch-surface">Drag Surface Lens</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TRANSITION AS SCROLL -->
+  <section id="scroll-chapter" class="scroll-stage-wrap">
+    <div class="scroll-sticky">
+      <div class="scene-visual">
+        <div class="scene-layer active" data-idx="0" style="background-image:url('https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=1400&q=80')"></div>
+        <div class="scene-layer" data-idx="1" style="background-image:url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1400&q=80')"></div>
+        <div class="scene-layer" data-idx="2" style="background-image:url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1400&q=80')"></div>
+        <div class="scene-scrim"></div>
+      </div>
+
+      <div class="scene-meta">
+        <div class="chapter-num" id="chapNum">Chapter 01 / Transition as Scroll</div>
+        <h2 class="chapter-title serif" id="chapTitle">Candlelit Overwater Deck</h2>
+        <p class="chapter-desc" id="chapDesc">As you scroll, the dining atmosphere transitions seamlessly from golden-hour reef views to open-flame reef catch and midnight botanical elixirs.</p>
+        <div class="chapter-stats">
+          <div>
+            <div class="stat-val" id="chapMetric1">9</div>
+            <div class="stat-lbl">Tasting Courses</div>
+          </div>
+          <div>
+            <div class="stat-val" id="chapMetric2">12</div>
+            <div class="stat-lbl">Oceanfront Seats</div>
+          </div>
+          <div>
+            <div class="stat-val" id="chapMetric3">0%</div>
+            <div class="stat-lbl">Booking Markup</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SPATIAL BROWSING -->
+  <section id="spatial-menu" class="spatial-section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Spatial Browsing</div>
+        <h2 class="serif" style="font-size: clamp(2.1rem, 4vw, 3.2rem); font-weight:400;">Curate Your Evening</h2>
+      </div>
+      <p style="color:var(--muted); max-width:420px; font-size:14px;">Slide across signature experiences and add selections to send an instant reservation brief on WhatsApp.</p>
+    </div>
+
+    <div class="spatial-grid">
+      <div class="spatial-rail" id="spatialRail"></div>
+
+      <aside class="experience-bag">
+        <div class="eyebrow" style="margin-bottom:6px;">Your Reservation Brief</div>
+        <h3 class="serif" style="font-size:26px; font-weight:400;">Selected Experiences</h3>
+        <div class="bag-items" id="bagItems">
+          <div style="color:var(--muted); font-size:13px;">No items selected yet. Tap "Add to Booking" on any experience.</div>
+        </div>
+        <div class="bag-total">
+          <span>Estimated Total</span>
+          <span id="bagTotal" style="color:var(--accent);">$0</span>
+        </div>
+        <a id="waCheckoutBtn" class="btn-gold" style="display:block; text-align:center;" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20would%20like%20to%20book%20a%20table%20at%20THALASSA%20ATOL." target="_blank">
+          Send Booking via WhatsApp
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 4. TOUCHABLE SURFACE -->
+  <section id="touch-surface" class="touch-section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Touchable Surface</div>
+        <h2 class="serif" style="font-size: clamp(2.1rem, 4vw, 3.2rem); font-weight:400;">Inspect the Lagoon Pavilion</h2>
+      </div>
+      <p style="color:var(--muted); max-width:420px; font-size:14px;">Move or drag across the pavilion frame to shift the high-clarity optical lens.</p>
+    </div>
+
+    <div class="touch-stage" id="touchStage" style="--lx: 55%; --ly: 48%;">
+      <div class="surface-base" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80')"></div>
+      <div class="surface-lens" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80')"></div>
+      <div class="lens-ring">
+        <span class="lens-tag">Optical Surface Lens</span>
+      </div>
+      <div class="floating-rate-card">
+        <div style="font-size:11px; letter-spacing:0.18em; color:var(--accent-2); text-transform:uppercase;">Private Reef Table</div>
+        <div class="serif" style="font-size:28px; margin:4px 0;">$480 <span style="font-size:14px; color:var(--muted);">/ couple</span></div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:12px;">Includes 7-course tasting, sunset dhoni arrival &amp; butler service.</div>
+        <a class="btn-gold" style="padding:9px 16px; font-size:12px; display:inline-block;" href="https://wa.me/9607725955?text=Assalaamu%20Alaikum!%20I%20want%20to%20book%20the%20Private%20Reef%20Table%20(%24480%20couple)." target="_blank">Reserve Table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Floating Switcher -->
+  <div class="bottom-dock" role="navigation" aria-label="Section Switcher">
+    <button class="dock-btn active" data-target="#hero">3D Hero</button>
+    <button class="dock-btn" data-target="#scroll-chapter">Scroll Chapters</button>
+    <button class="dock-btn" data-target="#spatial-menu">Spatial Menu</button>
+    <button class="dock-btn" data-target="#touch-surface">Touchable Surface</button>
+  </div>
+
+  <script>
+    // 1. Live 3D Particle & Ring Hero (Zero external dependencies, smooth 60fps)
+    const canvas = document.getElementById('heroCanvas');
+    const ctx = canvas.getContext('2d');
+    let pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+    const pts = Array.from({ length: 140 }, (_, i) => ({
+      angle: (i / 140) * Math.PI * 2,
+      radius: 110 + (i % 5) * 28,
+      yOffset: ((i % 19) - 9) * 11,
+      speed: 0.004 + (i % 7) * 0.0008,
+      size: 1.5 + (i % 3)
+    }));
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth * window.devicePixelRatio;
+      canvas.height = canvas.offsetHeight * window.devicePixelRatio;
+      ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    window.addEventListener('pointermove', (e) => {
+      const w = window.innerWidth || 1;
+      const h = window.innerHeight || 1;
+      pointer.tx = (e.clientX / w - 0.5) * 2;
+      pointer.ty = (e.clientY / h - 0.5) * 2;
+    });
+
+    function render3D() {
+      const w = canvas.offsetWidth;
+      const h = canvas.offsetHeight;
+      pointer.x += (pointer.tx - pointer.x) * 0.07;
+      pointer.y += (pointer.ty - pointer.y) * 0.07;
+
+      ctx.clearRect(0, 0, w, h);
+      const cx = w * 0.5 + pointer.x * 36;
+      const cy = h * 0.52 + pointer.y * 28;
+      const tilt = 0.36 + pointer.y * 0.14;
+
+      // Luminous Orbital Rings
+      [145, 205].forEach((r, idx) => {
+        ctx.save();
+        ctx.translate(cx, cy + (idx === 0 ? 48 : -36));
+        ctx.scale(1, tilt);
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.strokeStyle = idx === 0 ? 'rgba(229, 184, 105, 0.42)' : 'rgba(92, 225, 230, 0.32)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // 3D Orbiting Particles
+      pts.forEach((p) => {
+        p.angle += p.speed;
+        const x3 = Math.cos(p.angle + pointer.x * 0.8) * p.radius;
+        const z3 = Math.sin(p.angle + pointer.x * 0.8) * p.radius;
+        const scale = 340 / (340 + z3);
+        const sx = cx + x3 * scale;
+        const sy = cy + (p.yOffset + pointer.y * 22) * scale + z3 * 0.18;
+
+        ctx.beginPath();
+        ctx.arc(sx, sy, p.size * scale, 0, Math.PI * 2);
+        ctx.fillStyle = p.size > 2.5 ? 'rgba(229,184,105,0.85)' : 'rgba(92,225,230,0.65)';
+        ctx.fill();
+      });
+
+      requestAnimationFrame(render3D);
+    }
+    render3D();
+
+    // 2. Scroll Progress & Scroll-Driven Chapter Transitions
+    const chapters = [
+      { num: 'Chapter 01 / Sunset Arrival', title: 'Candlelit Overwater Deck', desc: 'As you scroll, the dining atmosphere transitions seamlessly from golden-hour reef views to open-flame reef catch and midnight botanical elixirs.', m1: '9', m2: '12', m3: '0%' },
+      { num: 'Chapter 02 / Ember & Reef', title: 'Coconut-Husk Hearth', desc: 'Line-caught Maldivian reef fish, aged yellowfin tuna, and charred island spices cooked over glowing coconut husks.', m1: '7', m2: '18', m3: 'Direct' },
+      { num: 'Chapter 03 / Starlit Finale', title: 'Lagoon Digestif Lounge', desc: 'Rare single-estate infusions, island cacao truffles, and private dhoni return transfers under clear atoll skies.', m1: '5', m2: '10', m3: 'Instant' }
+    ];
+    const scrollWrap = document.getElementById('scroll-chapter');
+    const layers = document.querySelectorAll('.scene-layer');
+    const dockBtns = document.querySelectorAll('.dock-btn');
+
+    function updateScroll() {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const p = docH > 0 ? Math.min(Math.max(window.scrollY / docH, 0), 1) : 0;
+      document.documentElement.style.setProperty('--scroll-p', p.toFixed(4));
+
+      if (scrollWrap) {
+        const rect = scrollWrap.getBoundingClientRect();
+        const total = rect.height - window.innerHeight;
+        const localP = total > 0 ? Math.min(Math.max(-rect.top / total, 0), 0.999) : 0;
+        const idx = Math.min(chapters.length - 1, Math.floor(localP * chapters.length));
+        const ch = chapters[idx];
+        document.getElementById('chapNum').textContent = ch.num;
+        document.getElementById('chapTitle').textContent = ch.title;
+        document.getElementById('chapDesc').textContent = ch.desc;
+        document.getElementById('chapMetric1').textContent = ch.m1;
+        document.getElementById('chapMetric2').textContent = ch.m2;
+        document.getElementById('chapMetric3').textContent = ch.m3;
+        layers.forEach((el, i) => el.classList.toggle('active', i === idx));
+      }
+
+      dockBtns.forEach((btn) => {
+        const target = document.querySelector(btn.dataset.target);
+        if (!target) return;
+        const r = target.getBoundingClientRect();
+        const active = r.top <= window.innerHeight * 0.45 && r.bottom >= window.innerHeight * 0.2;
+        btn.classList.toggle('active', active);
+      });
+    }
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    updateScroll();
+
+    dockBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelector(btn.dataset.target)?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // 3. Spatial Browsing & Reservation Bag
+    const experiences = [
+      { id: 'tasting', name: 'Atoll 9-Course Tasting', price: 240, img: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=900&q=80' },
+      { id: 'sandbank', name: 'Private Sandbank Candle Table', price: 590, img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80' },
+      { id: 'pairing', name: 'Botanical & Cellar Pairing', price: 145, img: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80' },
+      { id: 'dhoni', name: 'Sunset Dhoni Transfer', price: 110, img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80' }
+    ];
+    const selected = new Map();
+    const rail = document.getElementById('spatialRail');
+    const bagItems = document.getElementById('bagItems');
+    const bagTotal = document.getElementById('bagTotal');
+    const waCheckoutBtn = document.getElementById('waCheckoutBtn');
+
+    function renderBag() {
+      if (selected.size === 0) {
+        bagItems.innerHTML = '<div style="color:var(--muted); font-size:13px;">No items selected yet. Tap "Add to Booking" on any experience.</div>';
+        bagTotal.textContent = '$0';
+        waCheckoutBtn.href = 'https://wa.me/9607725955?text=' + encodeURIComponent('Assalaamu Alaikum! I would like to reserve a table at THALASSA ATOL.');
+        return;
+      }
+      let total = 0;
+      const lines = [];
+      bagItems.innerHTML = '';
+      selected.forEach((item) => {
+        total += item.price;
+        lines.push(`- ${item.name} ($${item.price})`);
+        const row = document.createElement('div');
+        row.className = 'bag-row';
+        row.innerHTML = `<span>${item.name}</span><strong style="color:var(--accent)">$${item.price}</strong>`;
+        bagItems.appendChild(row);
+      });
+      bagTotal.textContent = `$${total}`;
+      const msg = `Assalaamu Alaikum! I would like to book at THALASSA ATOL:\n${lines.join('\n')}\nEstimated Total: $${total}`;
+      waCheckoutBtn.href = `https://wa.me/9607725955?text=${encodeURIComponent(msg)}`;
+    }
+
+    experiences.forEach((exp) => {
+      const card = document.createElement('article');
+      card.className = 'course-card';
+      card.innerHTML = `
+        <div class="course-img" style="background-image:url('${exp.img}')"></div>
+        <div class="course-body">
+          <div class="course-top">
+            <h3 style="font-size:16px; font-weight:500;">${exp.name}</h3>
+            <span class="course-price">$${exp.price}</span>
+          </div>
+          <button class="add-btn" type="button">Add to Booking</button>
+        </div>
+      `;
+      const btn = card.querySelector('.add-btn');
+      btn.addEventListener('click', () => {
+        if (selected.has(exp.id)) {
+          selected.delete(exp.id);
+          btn.textContent = 'Add to Booking';
+          btn.classList.remove('selected');
+        } else {
+          selected.set(exp.id, exp);
+          btn.textContent = 'Added ✓';
+          btn.classList.add('selected');
+        }
+        renderBag();
+      });
+      rail.appendChild(card);
+    });
+
+    // 4. Touchable Surface Lens
+    const touchStage = document.getElementById('touchStage');
+    function moveLens(clientX, clientY) {
+      const r = touchStage.getBoundingClientRect();
+      const x = Math.min(Math.max(clientX - r.left, 0), r.width);
+      const y = Math.min(Math.max(clientY - r.top, 0), r.height);
+      touchStage.style.setProperty('--lx', `${x}px`);
+      touchStage.style.setProperty('--ly', `${y}px`);
+    }
+    touchStage.addEventListener('pointermove', (e) => moveLens(e.clientX, e.clientY));
+    touchStage.addEventListener('pointerdown', (e) => moveLens(e.clientX, e.clientY));
+  </script>
+</body>
+</html>
